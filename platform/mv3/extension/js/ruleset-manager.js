@@ -454,13 +454,22 @@ async function adnSupportsTopDomains() {
     return adnSupportsTopDomains.result;
 }
 
+// The path comes from the manifest, the Edge package has its rulesets at its root
+function adnRulesetPath(id) {
+    const { rule_resources } = runtime.getManifest().declarative_net_request;
+    const path = rule_resources.find(a => a.id === id)?.path;
+    return path && `/${path.replace(/^\/|\.json$/g, '')}`;
+}
+
 // The rules of the enabled rulesets which adn-allow can outrank
 async function adnStrictRulesFromRulesets(hostnames) {
     const rulesetDetails = await getEnabledRulesetsDetails(true);
     const toFetch = [];
     for ( const details of rulesetDetails ) {
         if ( details.rules.plain === 0 ) { continue; }
-        toFetch.push(fetchJSON(`/rulesets/main/${details.id}`));
+        const path = adnRulesetPath(details.id);
+        if ( path === undefined ) { continue; }
+        toFetch.push(fetchJSON(path));
     }
     const rulesets = await Promise.all(toFetch);
     const outranked = [];

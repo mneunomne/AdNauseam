@@ -60,6 +60,9 @@ async function main() {
         if ( pos === -1 ) { continue; }
         ruleset.path = ruleset.path.slice(pos + 1);
     }
+    // adn: the store assigns the extension id
+    delete manifest.key;
+
     // Commit changes
     await fs.writeFile(manifestPath,
         JSON.stringify(manifest, null, 2)
