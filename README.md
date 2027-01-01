@@ -26,6 +26,8 @@
 In light of the industry's failure to address the excesses of network tracking, AdNauseam allows individual users to take matters into their own hands, offering active defense against surveillance, profiling and potential discrimination. The software thus represents a similar approach to that of <a href="https://rednoise.org/daniel/res/pdfs/trackmenot2009.pdf" target="_blank">TrackMeNot</a>, relocating power in the hands of individual users, rather than vast commercial entities. For further information on this approach, please see <a href="https://rednoise.org/daniel/res/pdfs/trackmenot2009.pdf" target="_blank">this paper</a>.
 
 
+_On browsers that only accept Manifest V3 extensions, such as current versions of Google Chrome, use [AdNauseam Lite](https://github.com/dhowe/AdNauseam/wiki/AdNauseam-Lite)._
+
 #### About the project
 --------
 
