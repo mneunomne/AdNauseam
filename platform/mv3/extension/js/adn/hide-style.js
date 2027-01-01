@@ -13,9 +13,13 @@
     matched ad iframes with a 1px viewport; `clip` zeroes IntersectionObserver
     ratios.
 
+    `interactivity:inert` (Chromium 135+) also covers descendants which set
+    their own `pointer-events`, as Amazon's widgets do over its products. Do not
+    use a nested rule for this, it makes every style recalculation slow.
+
 *******************************************************************************/
 
-export const adnHideStyle = 'position:absolute!important;left:0!important;right:0!important;opacity:0!important;pointer-events:none!important;';
+export const adnHideStyle = 'position:absolute!important;left:0!important;right:0!important;opacity:0!important;pointer-events:none!important;interactivity:inert!important;';
 
 const ubolHideRule = '{display:none!important;}';
 
