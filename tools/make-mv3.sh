@@ -156,6 +156,11 @@ for mv3_locale_dir in "$ADNL_DIR"/_locales/*/; do
         else
             rm -f "$tmp_merged"
         fi
+        # AdNauseam's own short description, English where there is no translation
+        [ -f "$mv2_adnauseam" ] || mv2_adnauseam="$ADN_DIR/src/_locales/en/adnauseam.json"
+        tmp_merged=$(mktemp)
+        jq -s '.[0] + { extShortDesc: .[1].extShortDesc }' "$mv3_messages" "$mv2_adnauseam" > "$tmp_merged" \
+            && mv "$tmp_merged" "$mv3_messages"
     fi
 done
 
